@@ -1,17 +1,20 @@
+import java.util.HashMap;
+import java.util.Map;
+
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        int[] indicesArray = new int[2];
-
+        Map<Integer, Integer> map = new HashMap<>();
+        
         for (int i = 0; i < nums.length; i++) {
-            for (int j = i + 1; j < nums.length; j++) {
-                if (nums[i] + nums[j] == target) {
-                    indicesArray[0] = i;
-                    indicesArray[1] = j;
-                    return indicesArray;
-                }
+            int count = target - nums[i];
+            
+            if (map.containsKey(count)) {
+                return new int[] { map.get(count), i };
             }
+            
+            map.put(nums[i], i);
         }
-
-        return indicesArray;
+        
+        return new int[0];
     }
 }
